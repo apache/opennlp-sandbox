@@ -38,7 +38,7 @@ List of third-party dependencies grouped by their license type.
         * Apache Lucene (module: common) (org.apache.lucene:lucene-analysis-common:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: core) (org.apache.lucene:lucene-core:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: expressions) (org.apache.lucene:lucene-expressions:9.12.3 - https://lucene.apache.org/)
-        * Apache Lucene (module: facet) (org.apache.lucene:lucene-facet:10.6.0 - https://lucene.apache.org/)
+        * Apache Lucene (module: facet) (org.apache.lucene:lucene-facet:10.6.1 - https://lucene.apache.org/)
         * Apache Lucene (module: grouping) (org.apache.lucene:lucene-grouping:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: highlighter) (org.apache.lucene:lucene-highlighter:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: join) (org.apache.lucene:lucene-join:9.12.3 - https://lucene.apache.org/)
@@ -48,8 +48,8 @@ List of third-party dependencies grouped by their license type.
         * Apache Lucene (module: nori) (org.apache.lucene:lucene-analysis-nori:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: phonetic) (org.apache.lucene:lucene-analysis-phonetic:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: queries) (org.apache.lucene:lucene-queries:9.12.3 - https://lucene.apache.org/)
-        * Apache Lucene (module: queryparser) (org.apache.lucene:lucene-queryparser:10.6.0 - https://lucene.apache.org/)
-        * Apache Lucene (module: sandbox) (org.apache.lucene:lucene-sandbox:10.6.0 - https://lucene.apache.org/)
+        * Apache Lucene (module: queryparser) (org.apache.lucene:lucene-queryparser:10.6.1 - https://lucene.apache.org/)
+        * Apache Lucene (module: sandbox) (org.apache.lucene:lucene-sandbox:10.6.1 - https://lucene.apache.org/)
         * Apache Lucene (module: spatial3d) (org.apache.lucene:lucene-spatial3d:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: spatial-extras) (org.apache.lucene:lucene-spatial-extras:9.12.3 - https://lucene.apache.org/)
         * Apache Lucene (module: suggest) (org.apache.lucene:lucene-suggest:9.12.3 - https://lucene.apache.org/)
@@ -59,8 +59,10 @@ List of third-party dependencies grouped by their license type.
         * Apache Solr (module: solrj) (org.apache.solr:solr-solrj:9.10.1 - https://solr.apache.org/)
         * Apache Solr (module: solrj-streaming) (org.apache.solr:solr-solrj-streaming:9.10.1 - https://solr.apache.org/)
         * Apache Solr (module: solrj-zookeeper) (org.apache.solr:solr-solrj-zookeeper:9.10.1 - https://solr.apache.org/)
-        * Apache Tika core (org.apache.tika:tika-core:3.3.2 - https://tika.apache.org/)
-        * Apache Tika html parser module (org.apache.tika:tika-parser-html-module:3.3.2 - https://tika.apache.org/tika-parser-html-module/)
+        * Apache Tika core (org.apache.tika:tika-core:4.3.0 - https://tika.apache.org/)
+        * Apache Tika data URI commons (org.apache.tika:tika-parser-datauri-commons:4.3.0 - https://tika.apache.org/tika-parser-datauri-commons/)
+        * Apache Tika html parser module (org.apache.tika:tika-parser-html-module:4.3.0 - https://tika.apache.org/tika-parser-html-module/)
+        * Apache Tika readability (org.apache.tika:tika-readability:4.3.0 - https://tika.apache.org/tika-readability/)
         * Apache UIMA Base: jVinci: Vinci Transport Library (org.apache.uima:jVinci:3.7.0 - https://uima.apache.org)
         * Apache UIMA Base: uimaj-adapter-vinci: Vinci Adapter (org.apache.uima:uimaj-adapter-vinci:3.7.0 - https://uima.apache.org)
         * Apache UIMA Base: uimaj-core (org.apache.uima:uimaj-core:3.7.0 - https://uima.apache.org)
@@ -255,6 +257,12 @@ List of third-party dependencies grouped by their license type.
         * org.osgi.compendium (org.osgi:org.osgi.compendium:4.2.0 - no url defined)
         * org.osgi.core (org.osgi:org.osgi.core:4.2.0 - no url defined)
 
+    BSD-2-Clause
+
+        * commonmark-java core (org.commonmark:commonmark:0.33.0 - https://github.com/commonmark/commonmark-java/commonmark)
+        * commonmark-java extension for strikethrough (org.commonmark:commonmark-ext-gfm-strikethrough:0.33.0 - https://github.com/commonmark/commonmark-java/commonmark-ext-gfm-strikethrough)
+        * commonmark-java extension for tables (org.commonmark:commonmark-ext-gfm-tables:0.33.0 - https://github.com/commonmark/commonmark-java/commonmark-ext-gfm-tables)
+
     BSD 3-Clause License
 
         * ANTLR 4 Runtime (org.antlr:antlr4-runtime:4.11.1 - https://www.antlr.org/antlr4-runtime/)
@@ -310,6 +318,7 @@ List of third-party dependencies grouped by their license type.
         * Jakarta Activation API jar (jakarta.activation:jakarta.activation-api:1.2.2 - https://github.com/eclipse-ee4j/jaf/jakarta.activation-api)
         * Jakarta XML Binding API (jakarta.xml.bind:jakarta.xml.bind-api:2.3.3 - https://github.com/eclipse-ee4j/jaxb-api/jakarta.xml.bind-api)
         * Jakarta XML Binding API (jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 - https://github.com/jakartaee/jaxb-api/jakarta.xml.bind-api)
+        * Jakarta XML Binding API (jakarta.xml.bind:jakarta.xml.bind-api:4.0.6 - https://github.com/jakartaee/jaxb-api/jakarta.xml.bind-api)
 
     Eclipse Distribution License, Version 1.0, Eclipse Public License, Version 2.0, The GNU General Public License (GPL), Version 2, With Classpath Exception
 
@@ -387,7 +396,7 @@ List of third-party dependencies grouped by their license type.
         * Animal Sniffer Annotations (org.codehaus.mojo:animal-sniffer-annotations:1.28 - https://www.mojohaus.org/animal-sniffer/animal-sniffer-annotations)
         * args4j (args4j:args4j:2.37 - http://args4j.kohsuke.org/args4j/)
         * Checker Qual (org.checkerframework:checker-qual:3.54.0 - https://checkerframework.org/)
-        * jsoup Java HTML Parser (org.jsoup:jsoup:1.22.2 - https://jsoup.org/)
+        * jsoup Java HTML Parser (org.jsoup:jsoup:1.24.1 - https://jsoup.org/)
         * mbassador (net.engio:mbassador:1.3.2 - https://github.com/bennidi/mbassador)
         * semver4j (org.semver4j:semver4j:5.8.0 - https://github.com/semver4j/semver4j)
         * SLF4J API Module (org.slf4j:slf4j-api:2.0.20 - http://www.slf4j.org)
