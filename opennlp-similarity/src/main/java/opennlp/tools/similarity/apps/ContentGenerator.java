@@ -41,6 +41,7 @@ import org.slf4j.LoggerFactory;
 public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 
 	private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+	private static final String FIND_TARGET = "_should_find_orig_";
 
 	private final PageFetcher pFetcher = new PageFetcher();
 	private final ParserChunker2MatcherProcessor sm = ParserChunker2MatcherProcessor.getInstance();
@@ -75,14 +76,14 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 	 *         (in terms of relevance) mined sentences, as well as original search
 	 *         results objects such as doc titles, abstracts, and urls.
 	 */
-	public List<HitBase> generateContentAbout(String sentence) throws Exception {
+	public List<HitBase> generateContentAbout(String sentence) {
 		List<HitBase> opinionSentencesToAdd = new ArrayList<>();
 		System.out.println(" \n=== Entity to write about = " + sentence);
 	
 		int stepCount=0;
 		for (String verbAddition : StoryDiscourseNavigator.FREQUENT_PERFORMING_VERBS) {
 			List<HitBase> searchResult = new ArrayList<>(); //yrunner.runSearch(sentence + " " + verbAddition, MAX_SEARCH_RESULTS); //100);
-			if (MAX_SEARCH_RESULTS<searchResult.size())
+			if (MAX_SEARCH_RESULTS < searchResult.size())
 				searchResult = searchResult.subList(0, MAX_SEARCH_RESULTS);
 			//TODO for shorter run
 			if (searchResult != null) {
@@ -213,12 +214,10 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 				if (downloadedPage != null && downloadedPage.length() > 100) {
 					item.setPageContent(downloadedPage);
 					String pageContent = Utils.fullStripHTML(item.getPageContent());
-					pageContent = GeneratedSentenceProcessor
-							.normalizeForSentenceSplitting(pageContent);
+					pageContent = GeneratedSentenceProcessor.normalizeForSentenceSplitting(pageContent);
 					pageContent = ContentGeneratorSupport.cleanSpacesInCleanedHTMLpage(pageContent);
 			
 					sents = sm.splitSentences(pageContent);
-
 					sents = ContentGeneratorSupport.cleanListOfSents(sents);
 				}
 			}
@@ -239,7 +238,7 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 			return null;
 		String pageSentence = "";
 		// try to find original sentence from webpage
-		if (fragment.contains("_should_find_orig_") && sents != null
+		if (fragment.contains(FIND_TARGET) && sents != null
 				&& sents.length > 0){
 			try { 
 				// first try sorted sentences from page by length approach
@@ -247,14 +246,14 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 
 				try {
 					mainAndFollowSent = ContentGeneratorSupport.getFullOriginalSentenceFromWebpageBySnippetFragment(
-							fragment.replace("_should_find_orig_", ""), sentsSortedByLength);
+							fragment.replace(FIND_TARGET, ""), sentsSortedByLength);
 				} catch (Exception e) {
 					LOG.error(e.getLocalizedMessage(), e);
 				}
 				// if the above gives null than try to match all sentences from snippet fragment
 				if (mainAndFollowSent==null || mainAndFollowSent[0]==null){
 					mainAndFollowSent = ContentGeneratorSupport.getFullOriginalSentenceFromWebpageBySnippetFragment(
-							fragment.replace("_should_find_orig_", ""), sents);
+							fragment.replace(FIND_TARGET, ""), sents);
 				}
 
 			} catch (Exception e) {
@@ -265,7 +264,7 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 			// or get original snippet
 			pageSentence = fragment;
 		if (pageSentence != null)
-			pageSentence.replace("_should_find_orig_", "");
+			pageSentence.replace(FIND_TARGET, "");
 
 		return mainAndFollowSent;
 
@@ -296,12 +295,13 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 					+ " " + title, originalSentence);
 			List<List<ParseTreeChunk>> match = matchRes.getMatchResult();
 			if (!matchRes.isVerbExists() || matchRes.isImperativeVerb()) {
-				System.out.println("Rejected Sentence : No verb OR Yes imperative verb :" + pageSentence);
+				LOG.warn("Rejected Sentence : No verb OR Yes imperative verb: {}" + pageSentence);
 				return null;
 			}
 
 			syntScore = parseTreeChunkListScorer.getParseTreeChunkListScore(match);
-			LOG.debug("{} {}\n pre-processed sent = '{}'", parseTreeChunk.listToString(match), syntScore, pageSentence);
+			LOG.debug("{} {}\n pre-processed sent = '{}'",
+					parseTreeChunk.listToString(match), syntScore, pageSentence);
 
 			if (syntScore < RELEVANCE_THRESHOLD){ // 1.5) { // trying other sents
 				for (String currSent : sentsAll) {
@@ -314,8 +314,8 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 					}
 				}
 				if (syntScore > RELEVANCE_THRESHOLD) {
-					System.out.println("Got match with other sent: "
-							+ parseTreeChunk.listToString(match) + " " + syntScore);
+					LOG.debug("Got match with other sent: {} {}",
+							parseTreeChunk.listToString(match), syntScore);
 				}
 			}
 
@@ -325,11 +325,9 @@ public class ContentGenerator /*extends RelatedSentenceFinder*/ {
 			if ((syntScore > RELEVANCE_THRESHOLD || measScore > 0.5)
 					&& measScore < 0.8 && pageSentence.length() > 40) // >70
 			{
-				String pageSentenceProc = GeneratedSentenceProcessor
-						.acceptableMinedSentence(pageSentence);
+				String pageSentenceProc = GeneratedSentenceProcessor.acceptableMinedSentence(pageSentence);
 				if (pageSentenceProc != null) {
-					pageSentenceProc = GeneratedSentenceProcessor
-							.processSentence(pageSentenceProc);
+					pageSentenceProc = GeneratedSentenceProcessor.processSentence(pageSentenceProc);
 					followSent = new StringBuilder(GeneratedSentenceProcessor.processSentence(followSent.toString()));
 					if (followSent != null) {
 						pageSentenceProc += " "+ followSent;
