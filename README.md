@@ -22,6 +22,10 @@ Welcome to Apache OpenNLP!
 [![Contributors](https://img.shields.io/github/contributors/apache/opennlp-sandbox)](https://github.com/apache/opennlp-sandbox/graphs/contributors)
 [![GitHub pull requests](https://img.shields.io/github/issues-pr-raw/apache/opennlp-sandbox.svg)](https://github.com/apache/opennlp-sandbox/pulls)
 [![Stack Overflow](https://img.shields.io/badge/stack%20overflow-opennlp-f1eefe.svg)](https://stackoverflow.com/questions/tagged/opennlp)
+[![CI CO2eq](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/apache/opennlp-sandbox/badges/badge.json)](https://github.com/DigitalPebble/aspen)
+[![CI water](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/apache/opennlp-sandbox/badges/badge.json&query=$.water_cooling_l&label=CI%20%F0%9F%92%A7&suffix=%20L&color=blue)](https://github.com/DigitalPebble/aspen)
+[![CI energy](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/apache/opennlp-sandbox/badges/badge.json&query=$.energy_wh&label=CI%20%E2%9A%A1&suffix=%20Wh&color=yellow)](https://github.com/DigitalPebble/aspen)
+
 
 > **Security Disclaimer:** The code and modules in this sandbox repository are **NOT intended for production use** and are **NOT released as official artifacts of the Apache Software Foundation (ASF)**. They may contain experimental, incomplete, or unstable code. As such, we do **not** accept CVE reports targeting this sandbox repository.
 
