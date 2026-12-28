@@ -30,7 +30,7 @@
     <org.json.version>20261213</org.json.version>
 
     <lucene.version>10.6.1</lucene.version>
-    <solr.version>9.10.1</solr.version>
+    <solr.version>9.11.0</solr.version>
     <tika.version>4.3.0</tika.version>
     
     <docx4j.version>11.5.14</docx4j.version>
