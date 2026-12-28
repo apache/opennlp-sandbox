@@ -33,8 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class TokenizerServiceTest extends AbstractServiceTest {
 
-  private static final String MODEL_NAME = "opennlp-en-ud-ewt-tokens-1.3-2.5.4.bin";
-  private static final String MODEL_HASH = "95139111197ba9f1165fc12be8d4cbac05ea3912f995d167efa1a0e04e3e649a";
+  private static final String MODEL_NAME = "opennlp-en-ud-ewt-tokens-1.4-3.0.1.bin";
+  private static final String MODEL_HASH = "2f8b4494a030b68e4cf1c9eb0071098f326a329ad0b50126e97248d3ef421bb2";
 
   static final String SENTENCE = "The driver got badly injured by the accident.";
   static final String[] EXPECTED = new String[] {"The", "driver", "got", "badly", "injured", "by", "the", "accident", "."};
@@ -81,9 +81,8 @@ class TokenizerServiceTest extends AbstractServiceTest {
         }
       });
 
-      service.tokenize(OpenNLPService.TokenizeRequest.newBuilder()
+      service.tokenize(OpenNLPService.TokenizeRequest.newBuilder().setSentence(SENTENCE)
           .setModelHash(MODEL_HASH)
-          .setSentence(SENTENCE)
           .build(), new TestStreamObserver<>() {
         @Override
         public void onNext(OpenNLPService.StringList t) {
@@ -118,9 +117,8 @@ class TokenizerServiceTest extends AbstractServiceTest {
         }
       });
 
-     service.tokenizePos(OpenNLPService.TokenizePosRequest.newBuilder()
+     service.tokenizePos(OpenNLPService.TokenizePosRequest.newBuilder().setSentence(SENTENCE)
           .setModelHash(MODEL_HASH)
-          .setSentence(SENTENCE)
           .build(), new TestStreamObserver<>() {
         @Override
         public void onNext(OpenNLPService.SpanList t) {

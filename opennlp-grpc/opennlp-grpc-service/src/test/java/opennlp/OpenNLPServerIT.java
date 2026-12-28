@@ -47,6 +47,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class OpenNLPServerIT {
 
+  private static final String MODEL_SD = "opennlp-en-ud-ewt-sentence-1.4-3.0.1.bin";
+  private static final String MODEL_TOK = "opennlp-en-ud-ewt-tokens-1.4-3.0.1.bin";
+  private static final String MODEL_POS = "opennlp-en-ud-ewt-pos-1.4-3.0.1.bin";
+  private static final String MODEL_SD_HASH =
+      "688eaf22d112f3d96eb687e8f48efbb84a15079255f069f93e0430f61649f932";
+  private static final String MODEL_TOK_HASH =
+      "2f8b4494a030b68e4cf1c9eb0071098f326a329ad0b50126e97248d3ef421bb2";
+  private static final String MODEL_POS_HASH =
+      "417473182b26cf729145910001bda68901677b2b68013018b3bb2e9cee9817b4";
+
   private static OpenNLPServer server;
   private static ExecutorService executor;
   private static ManagedChannel channel;
@@ -99,15 +109,13 @@ public class OpenNLPServerIT {
   private static Path getConfig() throws URISyntaxException {
     return Paths.get(
         Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
-                .getResource("config-test.ini"))
-            .toURI()
+            .getResource("config-test.ini")).toURI()
     ).toAbsolutePath();
   }
 
   @Test
   void testTagging() {
     assertFalse(channel.isTerminated(), "The server should be running and the channel open.");
-    final String hash = "5af913a52fa0b014e22c4c4411e146720f1222bdebde9ce1f1a3174df974d26d";
 
     final String[] sentence = new String[] {"The", "driver", "got", "badly", "injured", "by", "the", "accident", "."};
     final String[] expected = new String[] {"DET", "NOUN", "VERB", "ADV", "VERB", "ADP", "DET", "NOUN", "PUNCT"};
@@ -121,15 +129,15 @@ public class OpenNLPServerIT {
         assertEquals(1, t.getModelsCount());
         OpenNLPService.Model m = t.getModels(0);
         assertNotNull(m);
-        assertEquals("opennlp-en-ud-ewt-pos-1.3-2.5.4.bin", m.getName());
-        assertEquals(hash, m.getHash());
+        assertEquals(MODEL_POS, m.getName());
+        assertEquals(MODEL_POS_HASH, m.getHash());
       }
     });
 
     //simulate a tagging session
     service.tagWithContext(OpenNLPService.TagWithContextRequest.newBuilder()
         .addAllAdditionalContext(List.of("test"))
-        .setModelHash(hash).addAllSentence(Arrays.stream(sentence).toList()).build(), new TestStreamObserver<>() {
+        .setModelHash(MODEL_POS_HASH).addAllSentence(Arrays.stream(sentence).toList()).build(), new TestStreamObserver<>() {
       @Override
       public void onNext(opennlp.OpenNLPService.StringList t) {
         assertNotNull(t);
@@ -145,8 +153,6 @@ public class OpenNLPServerIT {
     final String sentence = "The driver got badly injured by the accident.";
     final String[] expected = new String[] {"The", "driver", "got", "badly", "injured", "by", "the", "accident", "."};
 
-    final String hash = "9e7e4149010a56417e0236c15daab01cb7543f6089a8f0e85a53dc1183a9b1d3";
-
     TokenizerTaggerServiceGrpc.TokenizerTaggerServiceStub service = TokenizerTaggerServiceGrpc.newStub(channel);
 
     service.getAvailableModels(OpenNLPService.Empty.newBuilder().build(), new TestStreamObserver<>() {
@@ -156,15 +162,14 @@ public class OpenNLPServerIT {
         assertEquals(1, t.getModelsCount());
         OpenNLPService.Model m = t.getModels(0);
         assertNotNull(m);
-        assertEquals("opennlp-en-ud-ewt-tokens-1.3-2.5.4.bin", m.getName());
-        assertEquals(hash, m.getHash());
+        assertEquals(MODEL_TOK, m.getName());
+        assertEquals(MODEL_TOK_HASH, m.getHash());
       }
     });
 
     //simulate a tagging session
-    service.tokenize(OpenNLPService.TokenizeRequest.newBuilder()
-        .setSentence(sentence)
-        .setModelHash(hash).build(), new TestStreamObserver<>() {
+    service.tokenize(OpenNLPService.TokenizeRequest.newBuilder().setSentence(sentence)
+        .setModelHash(MODEL_TOK_HASH).build(), new TestStreamObserver<>() {
       @Override
       public void onNext(OpenNLPService.StringList t) {
         assertNotNull(t);
@@ -181,8 +186,6 @@ public class OpenNLPServerIT {
     final String sentence = "The driver got badly injured by the accident. He was taken to the hospital!";
     final String[] expected = new String[] {"The driver got badly injured by the accident.", "He was taken to the hospital!"};
 
-    final String hash = "3735a5ae356c72ca028c93efcf4022f1d3a1c474337a379c474f07de990dd38b";
-
     SentenceDetectorServiceGrpc.SentenceDetectorServiceStub service = SentenceDetectorServiceGrpc.newStub(channel);
 
     service.getAvailableModels(OpenNLPService.Empty.newBuilder().build(), new TestStreamObserver<>() {
@@ -192,14 +195,13 @@ public class OpenNLPServerIT {
         assertEquals(1, t.getModelsCount());
         OpenNLPService.Model m = t.getModels(0);
         assertNotNull(m);
-        assertEquals("opennlp-en-ud-ewt-sentence-1.3-2.5.4.bin", m.getName());
-        assertEquals(hash, m.getHash());
+        assertEquals(MODEL_SD, m.getName());
+        assertEquals(MODEL_SD_HASH, m.getHash());
       }
     });
 
-    service.sentDetect(OpenNLPService.SentDetectRequest.newBuilder()
-        .setSentence(sentence)
-        .setModelHash(hash).build(), new TestStreamObserver<>() {
+    service.sentDetect(OpenNLPService.SentDetectRequest.newBuilder().setSentence(sentence)
+        .setModelHash(MODEL_SD_HASH).build(), new TestStreamObserver<>() {
       @Override
       public void onNext(OpenNLPService.StringList t) {
         assertNotNull(t);

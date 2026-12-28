@@ -35,8 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class PosTaggerServiceTest extends AbstractServiceTest {
 
-  private static final String MODEL_NAME = "opennlp-en-ud-ewt-pos-1.3-2.5.4.bin";
-  private static final String MODEL_HASH = "510b89087e7ef7ffb8c50c63e3e999122404ac9fa64790dfa93b38d1938c52ce";
+  private static final String MODEL_NAME = "opennlp-en-ud-ewt-pos-1.4-3.0.1.bin";
+  private static final String MODEL_HASH = "417473182b26cf729145910001bda68901677b2b68013018b3bb2e9cee9817b4";
 
   static final String[] SENTENCE = new String[] {"The", "driver", "got", "badly", "injured", "by", "the", "accident", "."};
   static final String[] EXPECTED = new String[] {"DET", "NOUN", "VERB", "ADV", "VERB", "ADP", "DET", "NOUN", "PUNCT"};
@@ -160,8 +160,6 @@ class PosTaggerServiceTest extends AbstractServiceTest {
             "model.recursive", "true"
         ))) {
 
-      final String hash = "510b89087e7ef7ffb8c50c63e3e999122404ac9fa64790dfa93b38d1938c52ce";
-
       //check if we have the EN tagger available
       taggerService.getAvailableModels(OpenNLPService.Empty.newBuilder().build(), new TestStreamObserver<>() {
 
@@ -172,14 +170,14 @@ class PosTaggerServiceTest extends AbstractServiceTest {
           OpenNLPService.Model m = t.getModels(0);
           assertNotNull(m);
           assertEquals(MODEL_NAME, m.getName());
-          assertEquals(hash, m.getHash());
+          assertEquals(MODEL_HASH, m.getHash());
         }
       });
 
       //simulate a tagging session
       taggerService.tagWithContext(OpenNLPService.TagWithContextRequest.newBuilder()
           .addAllAdditionalContext(List.of("test"))
-          .setModelHash(hash).addAllSentence(Arrays.stream(SENTENCE).toList()).build(), new TestStreamObserver<>() {
+          .setModelHash(MODEL_HASH).addAllSentence(Arrays.stream(SENTENCE).toList()).build(), new TestStreamObserver<>() {
         @Override
         public void onNext(opennlp.OpenNLPService.StringList t) {
           assertNotNull(t);

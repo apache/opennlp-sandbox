@@ -33,8 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class SentenceDetectorServiceTest extends AbstractServiceTest {
 
-  private static final String MODEL_NAME = "opennlp-en-ud-ewt-sentence-1.3-2.5.4.bin";
-  private static final String MODEL_HASH = "4de58d12b09421003c8b1ba13e8b58ec533b28e1f22a65272119dc0993d333e8";
+  private static final String MODEL_NAME = "opennlp-en-ud-ewt-sentence-1.4-3.0.1.bin";
+  private static final String MODEL_HASH = "688eaf22d112f3d96eb687e8f48efbb84a15079255f069f93e0430f61649f932";
 
   static final String SENTENCE = "The driver got badly injured by the accident. He was taken to the hospital!";
   static final String[] EXPECTED = new String[] {"The driver got badly injured by the accident.", "He was taken to the hospital!"};
@@ -81,9 +81,8 @@ class SentenceDetectorServiceTest extends AbstractServiceTest {
         }
       });
 
-      service.sentDetect(OpenNLPService.SentDetectRequest.newBuilder()
+      service.sentDetect(OpenNLPService.SentDetectRequest.newBuilder().setSentence(SENTENCE)
           .setModelHash(MODEL_HASH)
-          .setSentence(SENTENCE)
           .build(), new TestStreamObserver<>() {
         @Override
         public void onNext(OpenNLPService.StringList t) {
@@ -118,9 +117,8 @@ class SentenceDetectorServiceTest extends AbstractServiceTest {
         }
       });
 
-     service.sentPosDetect(OpenNLPService.SentDetectPosRequest.newBuilder()
+     service.sentPosDetect(OpenNLPService.SentDetectPosRequest.newBuilder().setSentence(SENTENCE)
           .setModelHash(MODEL_HASH)
-          .setSentence(SENTENCE)
           .build(), new TestStreamObserver<>() {
         @Override
         public void onNext(OpenNLPService.SpanList t) {
